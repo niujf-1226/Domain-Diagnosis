@@ -1,26 +1,238 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: transparent;
+  color: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+#__next {
+  min-height: 100vh;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.5);
+}
+
+/* 自定义深色主题微调 - 配合 Ant Design darkAlgorithm */
+
+.ant-card {
+  border-radius: 12px;
+}
+
+.ant-card .ant-card-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: 52px;
+}
+
+.ant-card .ant-card-head-title {
+  font-weight: 600;
+}
+
+.ant-card-bordered {
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.ant-table {
+  background: transparent !important;
+}
+
+.ant-table-thead > tr > th {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  font-weight: 500;
+}
+
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.ant-table-tbody > tr.ant-table-row:hover > td {
+  background: rgba(99, 102, 241, 0.08) !important;
+}
+
+.ant-descriptions .ant-descriptions-item-label {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
+.ant-btn-primary {
+  background: #4f46e5 !important;
+  border-color: #4f46e5 !important;
+}
+
+.ant-btn-primary:not(:disabled):hover {
+  background: #6366f1 !important;
+  border-color: #6366f1 !important;
+}
+
+.ant-pagination .ant-pagination-item-active {
+  background: #4f46e5 !important;
+  border-color: #4f46e5 !important;
+}
+
+.ant-steps .ant-steps-item-finish .ant-steps-item-icon {
+  background: #4f46e5 !important;
+  border-color: #4f46e5 !important;
+}
+
+.ant-steps .ant-steps-item-finish .ant-steps-item-tail::after {
+  background: #4f46e5 !important;
+}
+
+.ant-alert {
+  border-radius: 8px;
+}
+
+.ant-tag-green {
+  background: rgba(82, 196, 26, 0.15) !important;
+  color: #73d13d !important;
+  border-color: rgba(82, 196, 26, 0.3) !important;
+}
+
+.ant-tag-blue {
+  background: rgba(99, 102, 241, 0.15) !important;
+  color: #a5a7f8 !important;
+  border-color: rgba(99, 102, 241, 0.3) !important;
+}
+
+.ant-tag-red {
+  background: rgba(255, 77, 79, 0.15) !important;
+  color: #ff7875 !important;
+  border-color: rgba(255, 77, 79, 0.3) !important;
+}
+
+.ant-tag-purple {
+  background: rgba(139, 92, 246, 0.15) !important;
+  color: #d3adf7 !important;
+  border-color: rgba(139, 92, 246, 0.3) !important;
+}
+
+.ant-spin-dot-item {
+  background-color: #6366f1 !important;
+}
+
+.ant-statistic-content {
+  color: #f1f5f9 !important;
+  font-weight: 600 !important;
+}
+
+.ant-layout-header {
+  background: transparent !important;
+}
+
+.ant-layout {
+  background: transparent !important;
+}
+
+/* 输入框边框处理 - 紫色边框，聚焦时更明显 */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-outlined {
+  background: transparent !important;
+  border-color: rgba(99, 102, 241, 0.35) !important;
+  color: #fff !important;
+}
+
+.ant-input-affix-wrapper:hover,
+.ant-input:hover {
+  border-color: rgba(99, 102, 241, 0.55) !important;
+}
+
+.ant-input-affix-wrapper-focused,
+.ant-input:focus,
+.ant-input-focused {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2) !important;
+}
+
+.ant-input::placeholder {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+/* 按钮边框处理 */
+.ant-btn-default,
+.ant-btn-outlined {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(99, 102, 241, 0.35) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.ant-btn-default:not(:disabled):hover,
+.ant-btn-outlined:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: #6366f1 !important;
+  color: #fff !important;
+}
+
+/* 搜索框样式 */
+.ant-input-search .ant-input-group-addon {
+  background: transparent !important;
+}
+
+.ant-input-search-button {
+  background: #6366f1 !important;
+  border-color: #6366f1 !important;
+}
+
+.ant-input-search-button:not(:disabled):hover {
+  background: #818cf8 !important;
+  border-color: #818cf8 !important;
+}
+
+/* Select 下拉框 */
+.ant-select-selector,
+.ant-select-outlined:not(.ant-select-customize-input) .ant-select-selector {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(99, 102, 241, 0.35) !important;
+}
+
+.ant-select-focused .ant-select-selector {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2) !important;
+}
+
+/* Pagination */
+.ant-pagination-item {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(99, 102, 241, 0.35) !important;
+}
+
+.ant-pagination-item:not(.ant-pagination-item-active):hover {
+  border-color: #6366f1 !important;
+}
+
+/* Segmented 控件 */
+.ant-segmented {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #fff !important;
+}
+
+.ant-segmented-item {
+  border: none !important;
+}
+
+.ant-segmented-item-selected {
+  background: #6366f1 !important;
+  color: #fff !important;
+}
+
+.ant-segmented-item:not(.ant-segmented-item-selected):hover {
+  background: rgba(255, 255, 255, 0.08) !important;
 }
